@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Prompt</title>
+    <style>
+        /* Basic styling for the dialog */
+        dialog {
+            border: none;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<dialog id="locationDialog">
+    <h3>Enable Location Services</h3>
+    <p>To provide the best experience, please enable your location services.</p>
+    <button id="enableLocation">Turn On Location</button>
+    <button id="closeDialog">Cancel</button>
+</dialog>
+
+<script>
+    // Function to show the dialog
+    function showLocationPrompt() {
+        const dialog = document.getElementById('locationDialog');
+        dialog.showModal();
+    }
+
+    // Event listener for enabling location
+    document.getElementById('enableLocation').addEventListener('click', () => {
+        // Attempt to get the user's location
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    alert(`Location enabled: ${position.coords.latitude}, ${position.coords.longitude}`);
+                    const dialog = document.getElementById('locationDialog');
+                    dialog.close();
+                },
+                (error) => {
+                    alert('Unable to retrieve your location. Please check your settings.');
+                }
+            );
+        } else {
+            alert('Geolocation is not supported by this browser.');
+        }
+    });
+
+    // Close dialog on cancel
+    document.getElementById('closeDialog').addEventListener('click', () => {
+        const dialog = document.getElementById('locationDialog');
+        dialog.close();
+    });
+
+    // Show the dialog when the page loads
+    window.onload = showLocationPrompt;
+</script>
+
+</body>
+</html>

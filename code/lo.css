@@ -1,0 +1,71 @@
+body {
+    font-family: Arial, sans-serif;
+    background:url('indian-railway-station.jpg') no-repeat ;
+    background-size: cover;
+    background-position: center;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+
+.login-container {
+    background: rgba(255, 255, 255, 0.5); /* White background with transparency */
+    border-radius: 10px;
+    padding: 20px;
+    width: 300px;
+    margin: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px); /* Optional: adds a blur effect behind the panel */
+}
+
+h2 {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+input {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+button {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #007BFF;
+    color: white;
+    font-size: 1rem;
+    text-align: center;
+    cursor: pointer;
+}
+.st{
+    text-align: center;
+}
+
+.ga{
+    padding: 10px;
+    text-align: center;
+}
+.g{
+    padding: 5px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Distance Finder</title>
+    <link rel="stylesheet" href="log.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            background: url('sire.jpg') no-repeat;
+            background-size: cover;
+            background-position: left center;
+        }
+        .container {
+            color: white;
+            display: flex;
+            width: 100%;
+        }
+        .image {
+            flex: 1;
+            background: url('your-image.jpg') no-repeat center center/cover; /* Update with your image */
+            height: 700px; /* Match the height of the panel */
+            border-radius: 50px 0 0 50px; /* Rounded corners on the left */
+        }
+        .panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: rgba(128, 128, 128, 0.7); /* Semi-transparent gray */
+            border-radius: 0 50px 50px 0; /* Rounded corners on the right */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            width: 300px;
+            height: 700px;
+            margin: auto; /* Center the panel vertically */
+        }
+        .text {
+            color: whitesmoke;
+            text-align: center;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="number"], button {
+            width: 100%;
+            padding: 4px;
+            margin-top: 10px;
+            border-radius: 4px;
+            transition: border 0.3s;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:active {
+            background-color: #004085;
+        }
+        input.error {
+            border: 2px solid red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image"></div>
+        <main class="panel">
+            <h1>Available Entities</h1>
+            <div class="text">
+                <p>1. Restaurant</p>
+                <p>2. Restroom</p>
+                <p>3. Locker Room</p>
+                <p>4. Police Station</p>
+                <p>5. Drinking Water</p>
+            </div>
+            <input type="number" id="locationInput" placeholder="Enter your choice (1-5)" aria-label="Location choice input">
+            <button id="submitButton" onclick="findDistance()" aria-label="Submit location choice">Submit</button>
+            <div class="result" id="result" aria-live="polite"></div>
+        </main>
+    </div>
+
+    <script>
+        function findDistance() {
+            const input = docume

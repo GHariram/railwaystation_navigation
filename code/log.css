@@ -1,0 +1,38 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center; /* Center vertically */
+    background: url('sire.jpg') no-repeat;
+    background-size: cover;
+    background-position: left center;
+}
+
+.container {
+    color: white;
+    display: flex;
+    width: 100%;
+}
+
+.image {
+    flex: 1;
+    background: url('your-image.jpg') no-repeat center center/cover; /* Update with your image */
+    height: 700px; /* Match the height of the panel */
+    border-radius: 50px 0 0 50px; /* Rounded corners on the left */
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center text vertically within the panel */
+    align-items: center;
+    text-align: center;
+    background-color: rgba(128, 128, 128, 0.7); /* Semi-transparent gray */
+    border-radius: 0 50px 50px 0; /* Rounded corners on the right */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    width: 300px;
+    height: 700px;
+    margin: auto; /* Center the panel horizontally */
+}
